@@ -1,5 +1,5 @@
 from StrategieAffichage import StrategieAffichage
-class AffichageCompact(StrategieAffichage):
+class AffichageDetails(StrategieAffichage):
     def formater(self, produits): 
         resultat = []
         for p in produits:

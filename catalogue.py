@@ -1,5 +1,12 @@
 import json
 from models import ProduitNumerique, Bundle
+from strategie.TriParnom import TriParnom
+from strategie.TriParPrix import TriParPrix
+from strategie.TriParPopularite import TriParPopularite
+from strategie.affichage.affichage_compact import AffichageCompact
+from strategie.affichage.affichage_details import AffichageDetails
+from StrategieTri import StrategieTri
+from StrategieAffichage import StrategieAffichage
 
 
 class Catalogue:
@@ -46,40 +53,9 @@ class Catalogue:
     def obtenir(self, id: int):
         return self._produits.get(id)
 
-    def afficher_produits(self, tri: str, affichage: str) -> list[dict]:
+    def afficher_produits(self, tri: StrategieTri, affichage: StrategieAffichage) -> list[dict]:
         produits = self.tous()
-
-        # Tri
-        if tri == "prix":
-            produits = sorted(produits, key=lambda p: p.prix_total())
-        elif tri == "popularite":
-            produits = sorted(produits, key=lambda p: p.nb_ventes, reverse=True)
-        elif tri == "nom":
-            produits = sorted(produits, key=lambda p: p.nom.lower())
-
-        # Affichage
+        produits_tri = tri.trier(produits)
         resultat = []
-        for p in produits:
-            if affichage == "compact":
-                resultat.append({
-                    "id": p.id,
-                    "nom": p.nom,
-                    "prix_total": p.prix_total(),
-                    "image_url": p.image_url,
-                    "est_bundle": p.est_bundle(),
-                })
-            elif affichage == "detaille":
-                donnees = {
-                    "id": p.id,
-                    "nom": p.nom,
-                    "prix_total": p.prix_total(),
-                    "image_url": p.image_url,
-                    "description": p.description,
-                    "nb_ventes": p.nb_ventes,
-                    "est_bundle": p.est_bundle(),
-                }
-                if p.est_bundle():
-                    donnees["nb_items"] = p.nb_items()
-                resultat.append(donnees)
-
-        return resultat
+        for p in produits_tri:
+            resultat.append(affichage.formater(p))
