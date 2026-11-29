@@ -1,12 +1,7 @@
 import json
 from models import ProduitNumerique, Bundle
-from strategie.TriParnom import TriParnom
-from strategie.TriParPrix import TriParPrix
-from strategie.TriParPopularite import TriParPopularite
-from strategie.affichage.affichage_compact import AffichageCompact
-from strategie.affichage.affichage_details import AffichageDetails
-from StrategieTri import StrategieTri
-from StrategieAffichage import StrategieAffichage
+from strategie.tri.strategie_tri import StrategieTri
+from strategie.affichage.strategie_affichage import StrategieAffichage
 
 
 class Catalogue:
@@ -56,6 +51,4 @@ class Catalogue:
     def afficher_produits(self, tri: StrategieTri, affichage: StrategieAffichage) -> list[dict]:
         produits = self.tous()
         produits_tri = tri.trier(produits)
-        resultat = []
-        for p in produits_tri:
-            resultat.append(affichage.formater(p))
+        return affichage.formater(produits_tri)

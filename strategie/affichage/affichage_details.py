@@ -1,4 +1,4 @@
-from StrategieAffichage import StrategieAffichage
+from .strategie_affichage import StrategieAffichage
 class AffichageDetails(StrategieAffichage):
     def formater(self, produits): 
         resultat = []
