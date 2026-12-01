@@ -11,5 +11,6 @@ class AffichageCompact(StrategieAffichage):
                 "est_bundle": p.est_bundle(),
             })
         return resultat
+# affiche une liste de produist de facon compact en prenant leur infomration et en les ajoutant a la fin du resultat
 
                                                                             

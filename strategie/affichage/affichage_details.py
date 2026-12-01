@@ -16,3 +16,4 @@ class AffichageDetails(StrategieAffichage):
                 donnees["nb_items"] = p.nb_items()
             resultat.append(donnees)
         return resultat
+# le code regarde chaque produit et leur information, si cest un bundle il ajoute le nombre darticle dans la reponse et met les resultats dans une liste comme resultat

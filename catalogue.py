@@ -51,4 +51,4 @@ class Catalogue:
     def afficher_produits(self, tri: StrategieTri, affichage: StrategieAffichage) -> list[dict]:
         produits = self.tous()
         produits_tri = tri.trier(produits)
-        return affichage.formater(produits_tri)
+        return affichage.formater(produits_tri) # formate laffichage des produits trier
