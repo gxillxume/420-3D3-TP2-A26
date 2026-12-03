@@ -1,6 +1,7 @@
 from .composant import Composant
 
 class Feuille(Composant):
+    """Classe qui représente un seul produit sans enfant."""
 
     def prix_brut(self):
         return self.prix

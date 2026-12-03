@@ -1,6 +1,7 @@
 from .composant import Composant
 
 class Composite(Composant):
+    """Classe pouvant contenir des produits ou d'autres composites(Bundles)."""
 
     def __init__(self, id: int, nom: str, description: str, prix: float,
                  nb_ventes: int, image_url: str, rabais=0.0):

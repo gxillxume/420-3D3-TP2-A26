@@ -1,6 +1,8 @@
 from abc import ABC, abstractmethod
 
 class Composant(ABC):
+    """Classe commune aux produits numériques et aux bundles."""
+
     def __init__(self, id: int, nom: str, description: str, prix: float,
                  nb_ventes: int, image_url: str):
         self.id = id
