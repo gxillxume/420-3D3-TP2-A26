@@ -1,5 +1,8 @@
 import json
-from models import ProduitNumerique, Bundle
+from models.produit_numerique import ProduitNumerique
+from models.bundle import Bundle
+from models.composant import Composant
+
 from strategie.tri.strategie_tri import StrategieTri
 from strategie.affichage.strategie_affichage import StrategieAffichage
 
@@ -7,7 +10,7 @@ from strategie.affichage.strategie_affichage import StrategieAffichage
 class Catalogue:
 
     def __init__(self, chemin_json: str):
-        self._produits: dict[int, ProduitNumerique | Bundle] = {}
+        self._produits: dict[int, Composant] = {}
         self._charger(chemin_json)
 
     def _charger(self, chemin: str) -> None:
